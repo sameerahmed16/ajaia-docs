@@ -5,7 +5,7 @@
 | What | Where |
 |---|---|
 | **Live product** | **https://ajaia-docs-sameer.vercel.app** |
-| **Walkthrough video** | `WALKTHROUGH_VIDEO_URL.txt` |
+| **Walkthrough video** | https://youtu.be/REnRKDqKvFE |
 | **Source code** | this folder (all files below) |
 
 ## Test accounts (no passwords; pick on the sign-in page)

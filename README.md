@@ -3,7 +3,7 @@
 A lightweight collaborative document editor: create and format documents, import files, share them with teammates as **editors** or **viewers**, and see each other's changes without losing work.
 
 > **Live app:** **https://ajaia-docs-sameer.vercel.app**
-> **Walkthrough video:** see `WALKTHROUGH_VIDEO_URL.txt`
+> **Walkthrough video:** https://youtu.be/REnRKDqKvFE
 
 ---
 
