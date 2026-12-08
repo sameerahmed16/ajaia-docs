@@ -1,0 +1,93 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; font-family: "Segoe UI", Inter, system-ui, sans-serif; color: #1d2433;
+    background: radial-gradient(1100px 600px at 5% -10%, #e9e7ff 0%, transparent 60%), radial-gradient(900px 500px at 105% 110%, #dff5f2 0%, transparent 55%), #f6f7fb;
+    display: grid; place-items: center; }
+  .slide { display: none; width: 1080px; }
+  .slide.on { display: block; animation: rise .5s ease-out; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+  .logo { display: flex; align-items: center; gap: 14px; font-size: 26px; }
+  .logo b { color: #4f46e5; }
+  h1 { font-size: 64px; letter-spacing: -.03em; margin: 28px 0 12px; }
+  h2 { font-size: 40px; letter-spacing: -.02em; margin: 0 0 28px; }
+  .sub { font-size: 24px; color: #4a5468; margin: 0 0 36px; }
+  .pills { display: flex; gap: 14px; flex-wrap: wrap; }
+  .pill { background: #fff; border: 1px solid #e4e7ee; border-radius: 999px; padding: 12px 22px; font-size: 20px; box-shadow: 0 1px 3px rgba(16,24,40,.06); }
+  .pill b { color: #4f46e5; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .card { background: #fff; border: 1px solid #e4e7ee; border-radius: 16px; padding: 22px 24px; box-shadow: 0 1px 3px rgba(16,24,40,.06), 0 4px 16px rgba(16,24,40,.05); }
+  .card h3 { margin: 0 0 6px; font-size: 21px; }
+  .card p { margin: 0; font-size: 17px; color: #4a5468; line-height: 1.45; }
+  .tag { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #4f46e5; margin-bottom: 14px; }
+  .tests { margin-top: 18px; font-family: Consolas, ui-monospace, monospace; background: #0f172a; color: #e2e8f0; border-radius: 12px; padding: 16px 20px; font-size: 17px; }
+  .tests .ok { color: #4ade80; font-weight: 700; }
+  .cut { display: flex; gap: 14px; align-items: flex-start; }
+  .cut .x { flex: none; width: 30px; height: 30px; border-radius: 50%; background: #fdecec; color: #dc2626; display: grid; place-items: center; font-weight: 700; }
+  .next { margin-top: 22px; background: #eef0ff; border: 1px solid #d9dcff; border-radius: 14px; padding: 18px 22px; font-size: 19px; }
+  .next b { color: #3730a3; }
+  .ai td { padding: 10px 14px; font-size: 18px; border-bottom: 1px solid #eef0f5; vertical-align: top; }
+  .ai td:first-child { color: #7b8498; width: 300px; }
+  .ai td:last-child b { color: #15803d; }
+  table { border-collapse: collapse; width: 100%; background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid #e4e7ee; }
+</style>
+</head>
+<body>
+  <section class="slide" id="title">
+    <div class="logo">
+      <svg width="44" height="44" viewBox="0 0 32 32"><rect x="4" y="2" width="22" height="28" rx="4" fill="#4f46e5"/><path d="M19 2v6a2 2 0 0 0 2 2h5" fill="#3730a3"/><rect x="9" y="14" width="12" height="2.2" rx="1.1" fill="#fff"/><rect x="9" y="19" width="9" height="2.2" rx="1.1" fill="#fff" opacity=".8"/><rect x="9" y="24" width="11" height="2.2" rx="1.1" fill="#fff" opacity=".6"/></svg>
+      <span>Ajaia <b>Docs</b></span>
+    </div>
+    <h1>A lightweight collaborative editor</h1>
+    <p class="sub">Product walkthrough · ajaia-docs-sameer.vercel.app</p>
+    <div class="pills">
+      <span class="pill"><b>1.</b> Editing that feels finished</span>
+      <span class="pill"><b>2.</b> Sharing rules that are correct</span>
+      <span class="pill"><b>3.</b> No silently lost work</span>
+    </div>
+  </section>
+
+  <section class="slide" id="arch">
+    <span class="tag">Key implementation decisions</span>
+    <h2>Simple stack, strict boundaries</h2>
+    <div class="grid">
+      <div class="card"><h3>Next.js + Tiptap</h3><p>One deployable for UI and API. ProseMirror-based editor with a schema-enforced document model.</p></div>
+      <div class="card"><h3>One access-control module</h3><p>Every rule for owner / editor / viewer lives in <code>lib/documents.ts</code>. Routes stay thin.</p></div>
+      <div class="card"><h3>Postgres everywhere</h3><p>Supabase in production, PGlite (Postgres in WASM) locally and in tests. Setup is <code>npm install</code>.</p></div>
+      <div class="card"><h3>Versioned saves</h3><p><code>UPDATE … WHERE version = $base</code>. A stale save returns 409 instead of overwriting.</p></div>
+    </div>
+    <div class="tests">$ npm test &nbsp;→&nbsp; <span class="ok">✓ 20 passed</span> &nbsp;·&nbsp; access matrix · conflicts · sanitization · imports · export · sessions</div>
+  </section>
+
+  <section class="slide" id="cuts">
+    <span class="tag">Deliberately deprioritized</span>
+    <h2>Depth over breadth</h2>
+    <div class="grid">
+      <div class="card cut"><span class="x">×</span><div><h3>Real-time co-editing</h3><p>Needs stateful websockets. Conflict detection + live refresh covers trust today.</p></div></div>
+      <div class="card cut"><span class="x">×</span><div><h3>Real authentication</h3><p>Seeded users make sharing testable in seconds; the session layer is production-shaped.</p></div></div>
+      <div class="card cut"><span class="x">×</span><div><h3>Comments &amp; version history</h3><p>Features on top of the core, not the core itself.</p></div></div>
+      <div class="card cut"><span class="x">×</span><div><h3>Images &amp; tables</h3><p>Need blob storage. Imports simplify them to text and say so.</p></div></div>
+    </div>
+    <div class="next"><b>Next 2–4 hours:</b> version history with restore → real-time editing with Yjs → Playwright two-user E2E → comments</div>
+  </section>
+
+  <section class="slide" id="ai">
+    <span class="tag">AI workflow · Claude Code</span>
+    <h2>AI wrote most of the characters. I owned the calls.</h2>
+    <table class="ai">
+      <tr><td>Default: SQLite</td><td><b>Postgres everywhere</b> because serverless disks are ephemeral</td></tr>
+      <tr><td>Tempting: real-time Yjs</td><td><b>Versioned saves + conflict UX</b> to fit the timebox</td></tr>
+      <tr><td>npm installed TypeScript 7</td><td><b>Pinned TypeScript 5</b> for Next.js compatibility</td></tr>
+      <tr><td>Found in browser testing</td><td><b>Phantom autosave on role change</b>, fixed with a guard</td></tr>
+      <tr><td>Verification</td><td><b>20 tests on real Postgres</b>, multi-user HTTP checks, hands-on browser QA</td></tr>
+    </table>
+  </section>
+<script>
+  const id = new URLSearchParams(location.search).get("s") || "title";
+  document.getElementById(id).classList.add("on");
+</script>
+</body>
+</html>

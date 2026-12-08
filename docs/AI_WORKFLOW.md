@@ -4,6 +4,8 @@
 
 - **Claude Code** (Claude desktop app, agentic mode). Used for planning, scaffolding, writing code and tests, running commands, and driving a browser to check the UI.
 - **Claude's built-in browser pane**, used to click through the real app across three seeded accounts and read console and server logs.
+- **edge-tts** (Microsoft neural text-to-speech) for the walkthrough narration. The video says up front that the voice is generated.
+- **Playwright + ffmpeg** to record the walkthrough. Claude Code wrote the scripts in [`tools/walkthrough/`](../tools/walkthrough/).
 - No other code generators.
 
 ## Where AI materially sped things up
@@ -12,6 +14,7 @@
 - **Library glue:** Tiptap extension setup, `mammoth` and `marked` conversion, the `sanitize-html` allowlist, and turndown rules for Markdown export.
 - **Test scaffolding:** generating a *real* `.docx` in memory (WordprocessingML in a zip) so import is tested against an actual Word file, not a mock.
 - **Verification loops:** scripting multi-user HTTP checks (Bob edits, Carol tries to write, a forged cookie, a bad upload) and browser checks in seconds.
+- **The walkthrough video:** the narration script is mine; the video is generated from it. Playwright drives the *live* app scene by scene, paced to each narration clip, while a second user's edits run through the API, so the live-update and conflict demos are real behavior, not staged. Because it's scripted, the recording doubles as a two-user end-to-end check of the deployed build.
 
 ## What I changed or rejected
 

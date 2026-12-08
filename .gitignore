@@ -8,3 +8,11 @@ next-env.d.ts
 .vercel
 
 .vercel
+
+# walkthrough build outputs
+tools/walkthrough/audio
+tools/walkthrough/videos
+tools/walkthrough/frames
+tools/walkthrough/*.mp4
+tools/walkthrough/durations.json
+tools/walkthrough/marks.json

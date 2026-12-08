@@ -25,7 +25,9 @@ Tip: use two browser windows (one private) to sign in as two users at once.
 | `README.md` | Overview, demo guide, local setup and run instructions, env vars, deployment, status |
 | `docs/ARCHITECTURE.md` | Architecture note: priorities, data model, key decisions, what was cut and why |
 | `docs/AI_WORKFLOW.md` | AI workflow note: tools, speed-ups, what was changed or rejected, verification |
-| `docs/VIDEO_SCRIPT.md` | The outline used for the walkthrough video |
+| `docs/VIDEO_SCRIPT.md` | Outline of the walkthrough video |
+| `tools/walkthrough/` | Scripts that generate the walkthrough video (narration, recording, merge) |
+| `ajaia-docs-walkthrough.mp4` | The walkthrough video file (also linked in `WALKTHROUGH_VIDEO_URL.txt`) |
 | `SUBMISSION.md` | This file |
 | `WALKTHROUGH_VIDEO_URL.txt` | Link to the walkthrough video |
 | `src/` | Application source (Next.js App Router: UI, API routes, service layer) |
